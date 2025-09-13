@@ -1,0 +1,23 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import LandingPage from './components/LandingPage';
+import MindMapCreator from './components/MindMapCreator';
+import './App.css';
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <Header />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/create" element={<MindMapCreator />} />
+          <Route path="/mindmap/:id" element={<MindMapCreator />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
